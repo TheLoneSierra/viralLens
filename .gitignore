@@ -1,0 +1,20 @@
+# Dependencies and build output
+**/node_modules/
+backend/dist/
+frontend/.next/
+frontend/out/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# User uploads and runtime data
+backend/uploads/
+backend/data/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
