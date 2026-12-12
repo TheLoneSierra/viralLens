@@ -13,7 +13,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-The frontend starts at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` in `.env.local` to the backend origin (default `http://localhost:4000`). Configure the backend `FRONTEND_ORIGIN` to exactly match the frontend origin so credentialed cross-origin requests and cookie security checks succeed. Production deployment must use HTTPS and matching CORS/origin settings.
+The frontend starts at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` in `.env.local` to the backend origin (default `http://localhost:4000`). In development, the browser calls this origin directly. In production, browser requests use the frontend's same-origin `/api` route, and the Next.js rewrite proxies them to `NEXT_PUBLIC_API_URL`; this avoids cross-site cookie blocking when frontend and backend use different hosting domains. Keep the Vercel production value set to the backend origin, with no `/api` suffix. Configure backend `FRONTEND_ORIGIN` to exactly match the deployed frontend origin.
 
 Available commands:
 

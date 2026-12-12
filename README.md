@@ -18,7 +18,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-The app opens at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` to the backend origin. Its example default is `http://localhost:4000`; if `PORT` in your local `backend/.env` differs, update the URL to match. Set backend `FRONTEND_ORIGIN=http://localhost:3000`. Production requires HTTPS and matching CORS/cookie origins.
+The app opens at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` to the backend origin. Its example default is `http://localhost:4000`; if `PORT` in your local `backend/.env` differs, update the URL to match. Set backend `FRONTEND_ORIGIN=http://localhost:3000`. In production, the browser calls the frontend's same-origin `/api` route and Next.js rewrites it to the backend origin in `NEXT_PUBLIC_API_URL`, avoiding third-party cookie blocking across hosting providers. Set the backend `FRONTEND_ORIGIN` to the exact deployed frontend origin and use HTTPS.
 
 Frontend checks and commands: `npm run build`, `npm run lint`, `npm run typecheck`, and `npm run start` (after a successful build). See [`frontend/README.md`](frontend/README.md) for page behavior, chat limitations and provider privacy notes.
 

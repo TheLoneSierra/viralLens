@@ -1,6 +1,10 @@
 import type { ChatResponse, PublicUser, ViralDocument } from './types';
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
+// In production, use the same-origin /api rewrite so browsers don't block the
+// HttpOnly session cookie as a third-party cookie. Development calls the API directly.
+const API_URL = process.env.NODE_ENV === 'production'
+  ? ''
+  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number, public readonly details?: unknown) {
